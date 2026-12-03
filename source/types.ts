@@ -255,7 +255,9 @@ export interface QueryOptions {
   ensureSerializableResponse?: boolean;
 }
 
-export interface CallOptions extends MutationOptions, QueryOptions {}
+export interface CallOptions extends MutationOptions, QueryOptions {
+  keepalive?: boolean;
+}
 
 export interface ExtendibleEntityTypeMap {}
 export interface DefaultEntityTypeMap {

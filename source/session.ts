@@ -581,6 +581,7 @@ export class Session<
    * @param {string} options.pushToken - push token to associate with the request
    * @param {object} options.additionalHeaders - Additional headers to send with the request
    * @param {object} options.ensureSerializableResponse - Disable normalization of response data
+   * @param {boolean} options.keepalive - Let the request outlive the page, e.g. a final flush sent while the tab is being hidden or closed. Browsers cap the body of keepalive requests (about 64 KB in total across in-flight ones).
    *
    */
   async call<T = ActionResponse<keyof TEntityTypeMap>>(
@@ -588,6 +589,7 @@ export class Session<
     {
       pushToken,
       signal,
+      keepalive,
       additionalHeaders = {},
       ensureSerializableResponse = this.ensureSerializableResponse,
     }: CallOptions = {},
@@ -621,6 +623,7 @@ export class Session<
           } as HeadersInit,
           body: this.encodeOperations(operations),
           signal,
+          keepalive,
         });
       } catch (reason) {
         if (reason instanceof Error) {

@@ -569,6 +569,44 @@ describe("Session", () => {
     warnSpy.mockRestore();
   });
 
+  it("Sends call() with keepalive when requested", async () => {
+    const keepalive = new Promise<boolean>((resolve) => {
+      server.use(
+        http.post(
+          "http://ftrack.test/api",
+          ({ request }) => {
+            resolve(request.keepalive);
+            return HttpResponse.json([]);
+          },
+          { once: true },
+        ),
+      );
+    });
+
+    await session.call([], { keepalive: true });
+
+    await expect(keepalive).resolves.toBe(true);
+  });
+
+  it("Sends call() without keepalive by default", async () => {
+    const keepalive = new Promise<boolean>((resolve) => {
+      server.use(
+        http.post(
+          "http://ftrack.test/api",
+          ({ request }) => {
+            resolve(request.keepalive);
+            return HttpResponse.json([]);
+          },
+          { once: true },
+        ),
+      );
+    });
+
+    await session.call([]);
+
+    await expect(keepalive).resolves.toBe(false);
+  });
+
   it("Should support getting schemas with session.getSchemas()", async () => {
     expect(await session.getSchemas()).toEqual(querySchemas);
   });
