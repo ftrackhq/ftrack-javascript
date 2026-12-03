@@ -581,7 +581,7 @@ export class Session<
    * @param {string} options.pushToken - push token to associate with the request
    * @param {object} options.additionalHeaders - Additional headers to send with the request
    * @param {object} options.ensureSerializableResponse - Disable normalization of response data
-   * @param {boolean} options.keepalive - Let the request outlive the page, e.g. a final flush sent while the tab is being hidden or closed. Browsers cap the body of keepalive requests (about 64 KB in total across in-flight ones).
+   * @param {boolean} options.keepalive - Let the request outlive the page, e.g. a final flush sent while the tab is being hidden or closed. Browsers cap the body of keepalive requests (about 64 KB in total across in-flight ones). The request is only sent once the session has initialized, so await `session.initializing` before relying on keepalive for a final flush.
    *
    */
   async call<T = ActionResponse<keyof TEntityTypeMap>>(
